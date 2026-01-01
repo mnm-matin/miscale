@@ -1,0 +1,13 @@
+[project]
+name = "miscale"
+version = "0.1.0"
+description = "Listen to Xiaomi Body Composition Scale S400 BLE advertisements and export measurements."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "bleak>=0.22",
+  "cryptography>=41",
+]
+
+[tool.uv]
+# No special uv configuration needed.

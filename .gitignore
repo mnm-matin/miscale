@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# UV
+# Keep uv.lock committed for reproducible installs
+
+# Test / tooling caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# IDEs
+.vscode/
+.idea/
+.claude/
+
+# macOS
+.DS_Store
+
+# Environment / local secrets
+.env
+.env.*
+
+# Local helper tools (downloaded, not committed)
+tools/xiaomi-cloud-tokens-extractor/
+
+# Third-party repos cloned for reference (downloaded, not committed)
+tools/third_party/
+
+# Private notes / secrets (do not commit)
+TASK.md
+private/
