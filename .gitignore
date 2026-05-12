@@ -38,5 +38,20 @@ tools/xiaomi-cloud-tokens-extractor/
 tools/third_party/
 
 # Private notes / secrets (do not commit)
-TASK.md
-private/
+/TASK.md
+/PLAN.md
+/private/
+
+# SQLite database
+/data/
+
+# Android local/generated files
+/android/local.properties
+/android/.gradle/
+/android/.kotlin/
+/android/build/
+/android/app/build/
+*.apk
+*.aab
+*.jks
+*.keystore

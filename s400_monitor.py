@@ -76,6 +76,10 @@ async def main() -> None:
     scale_mac = (args.scale_mac or _SCALE_MAC).upper()
     bindkey_hex = (args.bindkey_hex or _BINDKEY_HEX).lower()
 
+    if not scale_mac or not bindkey_hex:
+        print("Configure SCALE_MAC and BINDKEY_HEX in private/s400_secrets.py before monitoring.", file=sys.stderr)
+        return
+
     scale_mac_bytes = _mac_to_bytes(scale_mac)
     aesccm = AESCCM(bytes.fromhex(bindkey_hex), tag_length=4)
 

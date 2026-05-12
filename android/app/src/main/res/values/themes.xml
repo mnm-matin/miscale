@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MiScale" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">#667EEA</item>
+        <item name="colorPrimaryVariant">#5A67D8</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">#764BA2</item>
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+    </style>
+</resources>

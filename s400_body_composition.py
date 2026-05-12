@@ -11,7 +11,7 @@ BODY_TYPE_NAMES: list[str] = [
     "obese",
     "overweight",
     "thick-set",
-    "lack-exerscise",
+    "lack-exercise",
     "balanced",
     "balanced-muscular",
     "skinny",

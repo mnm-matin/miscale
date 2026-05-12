@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: miscale
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./web:/app/web
+    environment:
+      - SECRET_KEY=${SECRET_KEY:?Set SECRET_KEY in your shell or .env before starting the server}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}
+      - WEB_DIR=/app/web
+    restart: unless-stopped

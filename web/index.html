@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Scale S400</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <div class="login-card">
+                <h1>Mi Scale S400</h1>
+                <form id="login-form">
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="password" id="password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                    <p id="login-error" class="error"></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard-screen" class="screen hidden">
+            <header>
+                <h1>Mi Scale S400</h1>
+                <button id="logout-btn">Logout</button>
+            </header>
+
+            <main>
+                <!-- Latest Measurement Card -->
+                <section id="latest-section">
+                    <h2>Latest Measurement</h2>
+                    <div id="latest-card" class="card">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </section>
+
+                <!-- Weight Chart -->
+                <section id="chart-section">
+                    <h2>Weight Trend (Last 30 Days)</h2>
+                    <div class="chart-container">
+                        <canvas id="weight-chart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Body Composition Chart -->
+                <section id="composition-section">
+                    <h2>Body Composition Trend</h2>
+                    <div class="chart-container">
+                        <canvas id="composition-chart"></canvas>
+                    </div>
+                </section>
+
+                <!-- History Table -->
+                <section id="history-section">
+                    <h2>History</h2>
+                    <div class="table-container">
+                        <table id="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Weight (kg)</th>
+                                    <th>Fat %</th>
+                                    <th>Muscle (kg)</th>
+                                    <th>BMI</th>
+                                    <th>Heart Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

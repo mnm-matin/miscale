@@ -9,5 +9,21 @@ dependencies = [
   "cryptography>=41",
 ]
 
+[project.optional-dependencies]
+sync = [
+  "httpx>=0.25",
+]
+
+server = [
+  "fastapi>=0.109",
+  "uvicorn>=0.27",
+  "python-jose[cryptography]>=3.3",
+  "passlib>=1.7",
+  "sqlalchemy>=2.0",
+]
+
 [tool.uv]
 # No special uv configuration needed.
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

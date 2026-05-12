@@ -7,9 +7,9 @@ from s400_export import _parse_s400_obj
 class TestS400Decoder(unittest.TestCase):
     def test_parse_weight_impedance_hr(self):
         profile_id = 1
-        weight_kg = 58.1
-        heart_rate_bpm = 79
-        impedance_ohm = 509.0
+        weight_kg = 72.3
+        heart_rate_bpm = 82
+        impedance_ohm = 612.0
         device_ts = 123
 
         mass_raw = int(round(weight_kg * 10))
@@ -28,7 +28,7 @@ class TestS400Decoder(unittest.TestCase):
 
     def test_parse_impedance_low_only(self):
         profile_id = 1
-        impedance_low_ohm = 468.0
+        impedance_low_ohm = 455.0
         device_ts = 456
 
         mass_raw = 0

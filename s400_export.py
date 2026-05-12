@@ -13,8 +13,8 @@ from cryptography.exceptions import InvalidTag
 from s400_body_composition import UserProfile, compute_s400_body_composition
 
 
-SCALE_MAC = "00:00:00:00:00:00"  # Option A: set here (or use private/s400_secrets.py)
-BINDKEY_HEX = "00000000000000000000000000000000"  # Option A: set here (or use private/s400_secrets.py)
+SCALE_MAC = ""  # Option A: set here (or use private/s400_secrets.py)
+BINDKEY_HEX = ""  # Option A: set here (or use private/s400_secrets.py)
 PROFILE_ID_FILTER = None  # e.g. 1 to only accept one profile ID
 
 # Optional: set these to compute body composition metrics (fat%, water%, etc.)
@@ -261,6 +261,10 @@ async def main() -> None:
     scale_mac = _SCALE_MAC or SCALE_MAC
     bindkey_hex = _BINDKEY_HEX or BINDKEY_HEX
 
+    if not scale_mac or not bindkey_hex:
+        print("Configure SCALE_MAC and BINDKEY_HEX in private/s400_secrets.py before scanning.", file=sys.stderr)
+        return
+
     user_sex = _USER_SEX or USER_SEX
     user_age_years = _USER_AGE_YEARS or USER_AGE_YEARS
     user_height_cm = _USER_HEIGHT_CM or USER_HEIGHT_CM
@@ -432,6 +436,12 @@ async def main() -> None:
         )
     except OSError:
         pass
+
+    from s400_sync import push_measurement
+
+    result = push_measurement(measurement)
+    if result:
+        print(f"Synced to server (id={result.get('id', 'ok')})", file=sys.stderr)
 
 
 if __name__ == "__main__":

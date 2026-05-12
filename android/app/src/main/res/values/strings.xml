@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mi Scale</string>
+    <string name="scan_start">Start Scan</string>
+    <string name="scan_stop">Stop Scan</string>
+    <string name="scanning">Scanning for scale...</string>
+    <string name="no_measurement">No measurement yet</string>
+    <string name="settings">Settings</string>
+    <string name="history">History</string>
+</resources>
