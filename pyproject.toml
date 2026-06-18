@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
   "bleak>=0.22",
-  "cryptography>=41",
+  "cryptography>=48.0.1",
 ]
 
 [project.optional-dependencies]
